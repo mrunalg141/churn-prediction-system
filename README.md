@@ -160,5 +160,5 @@ GitHub Copilot was used to assist with code, and all code was reviewed and under
 
 ## Project links
 
-- GitHub: `ADD_GITHUB_REPOSITORY_URL`
+- GitHub: `https://github.com/mrunalg141/churn-prediction-system.git`
 - Video: `ADD_VIDEO_URL`
