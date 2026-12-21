@@ -61,7 +61,7 @@ Generated datasets, model artifacts, evaluation figures, and reports are created
 Use Python 3.10 or later. From the project root, create and activate a virtual environment in PowerShell:
 
 ```powershell
-py -3.11 -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
@@ -119,7 +119,31 @@ python -m pytest
 
 ## Results summary
 
-No dataset or trained model results are bundled with the project. Run the workflow to populate `models/metrics.json`, `models/model_params.json`, `reports/model_evaluation_summary.md`, and the figures. The report uses values produced by the training and evaluation code; no performance results are pre-filled here.
+**Selected model:** Logistic Regression (class_weight="balanced"), chosen for the highest cross-validation ROC-AUC and no sign of overfitting. Decision threshold: 0.60, chosen from training out-of-fold predictions only (not the test set).
+
+**Model comparison (stratified 5-fold CV on the training set, validation means):**
+
+| Model | ROC-AUC | F1 | Recall | Precision | Train ROC-AUC |
+|---|---|---|---|---|---|
+| Logistic Regression | 0.846 | 0.628 | 0.801 | 0.517 | 0.849 |
+| Random Forest | 0.821 | 0.536 | 0.466 | 0.632 | 0.9999 |
+| HistGradientBoosting | 0.833 | 0.620 | 0.708 | 0.552 | 0.976 |
+
+Random Forest and HistGradientBoosting overfit (much higher training than validation scores). Logistic Regression does not.
+
+**Held-out test set (1,409 customers, threshold 0.60):**
+
+| Metric | Value |
+|---|---|
+| ROC-AUC | 0.841 |
+| PR-AUC | 0.627 |
+| Precision | 0.542 |
+| Recall | 0.709 |
+| F1 | 0.614 |
+
+Confusion matrix: 811 true negatives, 224 false positives, 109 false negatives, 265 true positives.
+
+Train vs test ROC-AUC: 0.849 vs 0.841 (gap 0.009), so no overfitting. Accuracy is about 76%, only slightly above the 73.5% baseline of predicting "stays" for everyone, so recall, precision, F1 and ROC-AUC are used instead.
 
 ## Limitations
 
